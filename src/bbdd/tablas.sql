@@ -1,13 +1,13 @@
-//pagefile.sysTipos de usuario de la plataforma
+/*Tipos de usuario de la plataforma*/
 CREATE TABLE roles (
   id     SERIAL PRIMARY KEY,      -- número automático
   nombre TEXT NOT NULL UNIQUE     -- admin, moderador o user
 );
 
-//Roles iniciales
+/*Roles iniciales*/
 INSERT INTO roles (nombre) VALUES ('admin'), ('moderador'), ('user');
 
-//Personas registradas
+/*Personas registradas*/
 CREATE TABLE usuarios (
   id            SERIAL PRIMARY KEY, //número automático
   role_id       INT  NOT NULL REFERENCES roles(id), //que role tiene 
