@@ -7,12 +7,14 @@ CREATE TABLE roles (
 /*Roles iniciales*/
 INSERT INTO roles (nombre) VALUES ('admin'), ('moderador'), ('user');
 
-/*Personas registradas*/
+/* Personas registradas */
 CREATE TABLE usuarios (
-  id            SERIAL PRIMARY KEY, //número automático
-  role_id       INT  NOT NULL REFERENCES roles(id), //que role tiene 
-  email         TEXT NOT NULL UNIQUE, //para el login, email unico
-  password_hash TEXT NOT NULL, 
-  creado_en     TIMESTAMPTZ NOT NULL DEFAULT now() //fecha y hora con zona horaria de registro 
+    id       SERIAL PRIMARY KEY, -- Número automático
+    role_id  INT NOT NULL REFERENCES roles(id), -- Rol del usuario
+    email    TEXT NOT NULL UNIQUE, -- Email único
+    password TEXT NOT NULL, -- Contraseña
+    creado_en TIMESTAMPTZ NOT NULL DEFAULT now(), -- Fecha de registro
+    activo   BOOLEAN NOT NULL DEFAULT true -- Estado del usuario
 );
+
 

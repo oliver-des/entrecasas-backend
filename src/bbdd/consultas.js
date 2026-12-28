@@ -1,26 +1,34 @@
 // -------------------------- CONSULTAS ROLES --------------------------
 export const rolesQueries = {
+
     recibirRoles: `SELECT * from roles`,
 
 }
 
+
 // -------------------------- CONSULTAS USUARIOS --------------------------
 export const userQueries = {
 
-  // Recibir todos los usuarios (sin contraseña)
-  getUsuarios: 'SELECT id, role_id, email, creado_en FROM usuarios',
+    // Recibir todos los usuarios (sin contraseña).
+    getUsuarios: 'SELECT id, role, email, creado_en FROM usuarios',
 
-  getUsuarioPorId: 'SELECT id, role_id, email, creado_en FROM usuarios WHERE id = $1',
+    //Recibir un usuario por su id (sin contraseña).
+    getUsuarioPorId: 'SELECT id, role, email, creado_en FROM usuarios WHERE id = $1',
 
-  getUsuarioPorEmail: 'SELECT * FROM usuarios WHERE email = $1',
+    //Recibir un usuario por su email (sin contraseña).
+    getUsuarioPorEmail: 'SELECT * FROM usuarios WHERE email = $1',
 
-  crearUsuario:
-    'INSERT INTO usuarios (role_id, email, password) VALUES ($1, $2, $3) RETURNING id, email',
+    //Crear un usuario nuevo.
+    postUsuario:
+        'INSERT INTO usuarios (role, email, password) VALUES ($1, $2, $3) RETURNING id, email',
 
-  actualizarUsuario:
-    'UPDATE usuarios SET role_id = $1, email = $2 WHERE id = $3 RETURNING id, email, role_id',
-    
-  cambiarPassword: 'UPDATE usuarios SET password = $1 WHERE id = $2',
+    //Actualizar un usuario.
+    actualizarUsuario:
+        'UPDATE usuarios SET role = $1, email = $2 WHERE id = $3 RETURNING id, email, role_id',
 
-  eliminarUsuario: 'DELETE FROM usuarios WHERE id = $1',
+    //Cambiar la contraseña de un usuario.
+    cambiarPassword: 'UPDATE usuarios SET password = $1 WHERE id = $2',
+
+    //Eliminar un usuario por su id.
+    eliminarUsuarioPorId: 'DELETE FROM usuarios WHERE id = $1',
 };
