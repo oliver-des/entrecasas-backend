@@ -19,7 +19,7 @@ usuariosRouters.post('/usuarios', crearUsuarioNuevo)
 
 
 //------------------------Actualizar un usuario por su id.------------------------
-usuariosRouters.put('/usuarios/:id', actualizarUsuarioPorId)
+usuariosRouters.patch('/usuarios/:id', actualizarUsuarioPorId)
 
 
 //------------------------Cambiar password de usuario.------------------------

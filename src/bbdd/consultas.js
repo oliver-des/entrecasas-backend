@@ -51,9 +51,12 @@ export const userQueries = {
     `,
 
     // Actualizar un usuario (rol, email y activo).
+    // Si algún parámetro llega null, COALESCE mantiene el valor que ya tenía la fila (actualización parcial).
     actualizarUsuario: `
         UPDATE usuarios
-        SET role_id = $1, email = LOWER($2), activo = $3
+        SET role_id = COALESCE($1, role_id),
+            email = COALESCE(LOWER($2), email),
+            activo = COALESCE($3, activo)
         WHERE id = $4
         RETURNING id, role_id, email, creado_en, activo
     `,
