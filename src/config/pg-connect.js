@@ -11,7 +11,7 @@ export const pool = new Pool({
 })
 
 
-// async function probarConexion() {
+// const probarConexion = async () => {
 //   try {
 //     const res = await pool.query('SELECT now()')
 //     console.log('PostgreSQL conectado:', res.rows[0].now)
